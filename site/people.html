@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111a31">
   <meta name="description" content="상명대학교 소프트웨어학과 교수의 전공 분야와 연구실을 살펴봅니다.">
-  <title>교수·연구실 | 소프트웨어학과</title><link rel="stylesheet" href="style-career-v2.css"><script src="app.js" defer></script>
+  <title>교수·연구실 | 소프트웨어학과</title><link rel="stylesheet" href="style-faculty-native.css"><script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -12,10 +12,14 @@
     <section class="page-hero page-hero-short section-shell"><p class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE & LABS</p><h1>궁금한 기술을<br><em>함께 연구하는 사람들.</em></h1><p class="page-lead">교수진의 전공 분야와 학과 연구실의 주제를 소개합니다.</p><div class="page-meta"><span>교수·연구실</span><span class="meta-rule"></span><span>03 / 04</span></div></section>
     <section class="people-section"><div class="section-shell"><div class="section-heading light-heading"><div><p class="eyebrow">FACULTY AREAS</p><h2>교수 전공 분야</h2></div><p>공식 교수 소개에서 네 분의 전공 분야를 골라 소개합니다.<br>카드를 누르면 관심 분야를 강조합니다. 전체 교수 명단과 최신 정보는 원문에서 확인하세요.</p></div>
       <div class="faculty-grid">
-        <article class="faculty-card"><span class="faculty-symbol symbol-blue">IS</span><p class="faculty-label">COMPUTING</p><h3>김현철</h3><p>인터넷 시스템 엔지니어링</p><button class="faculty-card-toggle" type="button" data-faculty-toggle aria-pressed="false">관심 분야 강조</button></article>
-        <article class="faculty-card"><span class="faculty-symbol symbol-mint">ML</span><p class="faculty-label">INTELLIGENCE</p><h3>이성주</h3><p>기계학습 및 지식처리</p><button class="faculty-card-toggle" type="button" data-faculty-toggle aria-pressed="false">관심 분야 강조</button></article>
-        <article class="faculty-card"><span class="faculty-symbol symbol-coral">CG</span><p class="faculty-label">CREATION</p><h3>양희경</h3><p>컴퓨터그래픽스 및 생성형 인공지능</p><button class="faculty-card-toggle" type="button" data-faculty-toggle aria-pressed="false">관심 분야 강조</button></article>
-        <article class="faculty-card"><span class="faculty-symbol symbol-lilac">DA</span><p class="faculty-label">DATA</p><h3>성광제</h3><p>상태추정 및 자료동화</p><button class="faculty-card-toggle" type="button" data-faculty-toggle aria-pressed="false">관심 분야 강조</button></article>
+        <input class="faculty-choice" type="radio" id="faculty-kim" name="faculty-interest" aria-label="김현철 교수 전공 분야 선택">
+        <article class="faculty-card"><span class="faculty-symbol symbol-blue">IS</span><p class="faculty-label">COMPUTING</p><h3>김현철</h3><p>인터넷 시스템 엔지니어링</p><label class="faculty-card-toggle" for="faculty-kim">관심 분야 강조</label></article>
+        <input class="faculty-choice" type="radio" id="faculty-lee" name="faculty-interest" aria-label="이성주 교수 전공 분야 선택">
+        <article class="faculty-card"><span class="faculty-symbol symbol-mint">ML</span><p class="faculty-label">INTELLIGENCE</p><h3>이성주</h3><p>기계학습 및 지식처리</p><label class="faculty-card-toggle" for="faculty-lee">관심 분야 강조</label></article>
+        <input class="faculty-choice" type="radio" id="faculty-yang" name="faculty-interest" aria-label="양희경 교수 전공 분야 선택">
+        <article class="faculty-card"><span class="faculty-symbol symbol-coral">CG</span><p class="faculty-label">CREATION</p><h3>양희경</h3><p>컴퓨터그래픽스 및 생성형 인공지능</p><label class="faculty-card-toggle" for="faculty-yang">관심 분야 강조</label></article>
+        <input class="faculty-choice" type="radio" id="faculty-sung" name="faculty-interest" aria-label="성광제 교수 전공 분야 선택">
+        <article class="faculty-card"><span class="faculty-symbol symbol-lilac">DA</span><p class="faculty-label">DATA</p><h3>성광제</h3><p>상태추정 및 자료동화</p><label class="faculty-card-toggle" for="faculty-sung">관심 분야 강조</label></article>
       </div>
       <a class="arrow-link arrow-link-light" href="https://software.smu.ac.kr/software/faculty/faculty.do" target="_blank" rel="noreferrer">교수 소개 원문 보기 <span aria-hidden="true">↗</span></a></div></section>
     <section class="section-shell lab-section"><div class="section-marker"><span>02</span><span class="marker-line"></span><span>RESEARCH LABS</span></div><div class="lab-heading"><h2>연구 주제를<br>살펴보세요.</h2><p>학과 공식 연구실 소개에 게시된 내용을 바탕으로 정리했습니다.</p></div>
@@ -26,20 +30,5 @@
     </section>
   </main>
   <footer class="site-footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-copy"><strong>SOFTWARE</strong><small>SANGMYUNG UNIVERSITY</small></span></a><div class="footer-copy"><p>수업 과제로 제작한 비공식 개편 시안입니다. 상명대학교 공식 홈페이지가 아닙니다.</p><p>내용 출처: <a href="https://software.smu.ac.kr/software/faculty/faculty.do" target="_blank" rel="noreferrer">교수 소개</a>, <a href="https://software.smu.ac.kr/software/laboratory/laboratory.do" target="_blank" rel="noreferrer">연구실 소개</a></p></div><span class="footer-year">SMU · 2026</span></footer>
-  <script>
-    document.querySelectorAll("[data-faculty-toggle]").forEach((toggle) => {
-      toggle.addEventListener("click", () => {
-        const alreadySelected = toggle.getAttribute("aria-pressed") === "true";
-        document.querySelectorAll("[data-faculty-toggle]").forEach((button) => {
-          button.setAttribute("aria-pressed", "false");
-          button.closest(".faculty-card")?.classList.remove("is-highlighted");
-        });
-        if (!alreadySelected) {
-          toggle.setAttribute("aria-pressed", "true");
-          toggle.closest(".faculty-card")?.classList.add("is-highlighted");
-        }
-      });
-    });
-  </script>
 </body>
 </html>

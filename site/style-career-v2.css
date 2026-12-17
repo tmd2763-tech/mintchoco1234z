@@ -246,12 +246,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff895f; outline-offs
 .light-heading h2 { font-size: clamp(32px, 4vw, 43px); }
 .light-heading > p { color: #acb7cc; }
 .faculty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
-.faculty-card { display: flex; flex-direction: column; min-height: 250px; padding: 21px; color: var(--ink); background: #f8f9fc; border: 2px solid transparent; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.faculty-card { position: relative; display: flex; flex-direction: column; min-height: 250px; padding: 21px; color: var(--ink); background: #f8f9fc; border: 2px solid transparent; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .faculty-card.is-highlighted { transform: translateY(-3px); border-color: var(--mint); box-shadow: 0 12px 30px #050b1c44; }
-.faculty-card-toggle { min-height: 31px; margin-top: auto; padding: 5px 10px; color: #47556e; background: transparent; border: 1px solid #d4dbea; border-radius: 999px; font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; }
+.faculty-choice { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.faculty-choice:checked + .faculty-card { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 0 0 4px var(--mint), 0 12px 30px #050b1c44; }
+.faculty-choice:focus-visible + .faculty-card { outline: 3px solid var(--coral); outline-offset: 4px; }
+.faculty-card-toggle { display: grid; min-height: 31px; margin-top: auto; padding: 5px 10px; place-items: center; color: #47556e; background: transparent; border: 1px solid #d4dbea; border-radius: 999px; font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; text-align: center; user-select: none; }
 .faculty-card-toggle:hover { color: var(--blue); border-color: var(--blue); }
 .faculty-card-toggle:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-.faculty-card-toggle[aria-pressed="true"] { color: var(--navy); background: var(--mint); border-color: var(--mint); }
+.faculty-choice:checked + .faculty-card .faculty-card-toggle { color: var(--navy); background: var(--mint); border-color: var(--mint); }
+.faculty-choice:checked + .faculty-card .faculty-card-toggle::after { content: " · 선택됨"; }
 .faculty-symbol { display: grid; width: 47px; height: 47px; place-items: center; border-radius: 50%; font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
 .symbol-blue { color: #fff; background: var(--blue); }
 .symbol-mint { color: var(--navy); background: var(--mint); }
