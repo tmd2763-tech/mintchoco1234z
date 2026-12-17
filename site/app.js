@@ -73,3 +73,18 @@ if (curriculumTabs) {
     }));
   });
 }
+
+const facultyToggles = document.querySelectorAll("[data-faculty-toggle]");
+facultyToggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const alreadySelected = toggle.getAttribute("aria-pressed") === "true";
+    facultyToggles.forEach((button) => {
+      button.setAttribute("aria-pressed", "false");
+      button.closest(".faculty-card")?.classList.remove("is-highlighted");
+    });
+    if (!alreadySelected) {
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.closest(".faculty-card")?.classList.add("is-highlighted");
+    }
+  });
+});

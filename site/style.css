@@ -246,7 +246,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff895f; outline-offs
 .light-heading h2 { font-size: clamp(32px, 4vw, 43px); }
 .light-heading > p { color: #acb7cc; }
 .faculty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
-.faculty-card { min-height: 230px; padding: 21px; color: var(--ink); background: #f8f9fc; }
+.faculty-card { display: flex; flex-direction: column; min-height: 250px; padding: 21px; color: var(--ink); background: #f8f9fc; border: 2px solid transparent; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.faculty-card.is-highlighted { transform: translateY(-3px); border-color: var(--mint); box-shadow: 0 12px 30px #050b1c44; }
+.faculty-card-toggle { min-height: 31px; margin-top: auto; padding: 5px 10px; color: #47556e; background: transparent; border: 1px solid #d4dbea; border-radius: 999px; font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; }
+.faculty-card-toggle:hover { color: var(--blue); border-color: var(--blue); }
+.faculty-card-toggle:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.faculty-card-toggle[aria-pressed="true"] { color: var(--navy); background: var(--mint); border-color: var(--mint); }
 .faculty-symbol { display: grid; width: 47px; height: 47px; place-items: center; border-radius: 50%; font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
 .symbol-blue { color: #fff; background: var(--blue); }
 .symbol-mint { color: var(--navy); background: var(--mint); }
@@ -254,7 +259,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff895f; outline-offs
 .symbol-lilac { color: #3c3172; background: #ded8ff; }
 .faculty-label { margin: 18px 0 3px; color: #7f8ba0; font-size: 8px; }
 .faculty-card h3 { margin: 0; font-size: 18px; letter-spacing: -.04em; }
-.faculty-card > p:last-child { margin: 7px 0 0; color: #6b7588; font-size: 11px; }
+.faculty-card > p:last-of-type { margin: 7px 0 12px; color: #6b7588; font-size: 11px; }
 .arrow-link-light { margin-top: 27px; color: var(--white); }
 .arrow-link-light span { color: var(--mint); }
 .lab-section { padding-top: 90px; padding-bottom: 100px; }
@@ -392,7 +397,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff895f; outline-offs
   .curriculum-foot-grid > p:last-child { grid-column: auto; }
   .people-section { width: 100%; padding: 58px 18px 57px; }
   .faculty-grid { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 27px; }
-  .faculty-card { min-height: 192px; padding: 14px; }
+  .faculty-card { min-height: 220px; padding: 14px; }
   .faculty-symbol { width: 38px; height: 38px; font-size: 9px; }
   .faculty-label { margin-top: 15px; font-size: 7px; }
   .faculty-card h3 { font-size: 15px; }
